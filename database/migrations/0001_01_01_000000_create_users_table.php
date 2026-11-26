@@ -14,17 +14,31 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('username')->unique()->nullable();
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+
+            // Controlo de Acessos (Visitante vs User vs Admin)
+            $table->enum('role', ['user', 'admin'])->default('user');
+
+            // Perfil & Autenticação Externa OAuth 2.0 (Google / Spotify)
+            $table->string('avatar_url')->nullable();
+            $table->string('bio', 280)->nullable();
+            $table->enum('oauth_provider', ['google', 'spotify']);
+            $table->string('oauth_id');
+
+            // Preferências Musicais & Música em Destaque 30s (UC02)
+            $table->enum('preferred_platform', ['spotify', 'apple_music', 'deezer', 'youtube_music'])
+                ->default('spotify');
+            $table->string('featured_track_title')->nullable();
+            $table->string('featured_track_artist')->nullable();
+            $table->string('featured_track_preview_url')->nullable();
+            $table->string('featured_track_cover_url')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
-        });
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            // Impede contas duplicadas para o mesmo utilizador no mesmo fornecedor OAuth
+            $table->unique(['oauth_provider', 'oauth_id']);
         });
 
         Schema::create('sessions', function (Blueprint $table) {
@@ -37,13 +51,9 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }
 };
