@@ -137,10 +137,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 4. AVALIAÇÕES DE ÁLBUNS (1-5 estrelas)
-        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $am->id, 'rating' => 5, 'review' => 'Clássico absoluto do indie rock.']);
-        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $inRainbows->id, 'rating' => 5, 'review' => 'Obra-prima de início ao fim.']);
+        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $am->id, 'rating' => 5]);
+        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $inRainbows->id, 'rating' => 5]);
         AlbumRating::create(['user_id' => $luis->id, 'album_id' => $currents->id, 'rating' => 4]);
-        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $monstro->id, 'rating' => 5, 'review' => 'O melhor álbum de rock português.']);
+        AlbumRating::create(['user_id' => $luis->id, 'album_id' => $monstro->id, 'rating' => 5]);
         AlbumRating::create(['user_id' => $mariana->id, 'album_id' => $inRainbows->id, 'rating' => 5]);
         AlbumRating::create(['user_id' => $mariana->id, 'album_id' => $am->id, 'rating' => 4]);
         AlbumRating::create(['user_id' => $mariana->id, 'album_id' => $madreperola->id, 'rating' => 5]);

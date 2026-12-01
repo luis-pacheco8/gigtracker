@@ -10,7 +10,6 @@ class AlbumRating extends Model
         'user_id',
         'album_id',
         'rating',
-        'review',
     ];
 
     protected function casts(): array
