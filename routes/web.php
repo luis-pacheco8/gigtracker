@@ -3,27 +3,41 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Models\AlbumRating;
-use App\Models\Artist;
 use App\Models\Event;
-use App\Models\Location;
 use App\Models\User;
 use App\Models\UserTicket;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// 1. ROTAS PÚBLICAS (Visitantes e Autenticados)
-Route::get('/', function () {
+// 1. ROTAS PÚBLICAS (Visitantes veem Landing Page; Autenticados veem Dashboard Pessoal)
+Route::get('/', function (Request $request) {
+    /** @var \App\Models\User|null $user */
+    $user = $request->user();
+
+    if (! $user) {
+        return view('home');
+    }
+
     $stats = [
-        'events' => Event::count(),
-        'artists' => Artist::count(),
-        'cities' => Location::distinct('city')->count('city'),
+        'tickets' => $user->tickets()->count(),
+        'artists' => $user->tickets()
+            ->join('events', 'events.id', '=', 'user_tickets.event_id')
+            ->distinct('events.artist_id')
+            ->count('events.artist_id'),
+        'cities' => $user->tickets()
+            ->join('events', 'events.id', '=', 'user_tickets.event_id')
+            ->join('locations', 'locations.id', '=', 'events.location_id')
+            ->distinct('locations.city')
+            ->count('locations.city'),
     ];
 
-    $upcomingEvents = Event::with(['artist', 'location'])
-        ->where('event_date', '>', now())
-        ->orderBy('event_date')
-        ->get();
+    $upcomingTickets = $user->tickets()
+        ->with(['event.artist', 'event.location'])
+        ->whereHas('event', fn ($q) => $q->where('event_date', '>', now()))
+        ->get()
+        ->sortBy('event.event_date');
 
-    return view('home', compact('stats', 'upcomingEvents'));
+    return view('home', compact('stats', 'upcomingTickets'));
 })->name('home');
 
 Route::middleware('guest')->group(function () {
@@ -55,7 +69,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
             'ratings' => AlbumRating::count(),
         ];
 
-        // withCount('tickets') conta os bilhetes de todos os utilizadores numa única query otimizada!
         $users = User::withCount('tickets')->orderBy('id')->get();
 
         return view('admin.dashboard', compact('totals', 'users'));
