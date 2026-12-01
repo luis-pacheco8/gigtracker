@@ -15,6 +15,13 @@
             </p>
         </div>
 
+        {{-- Mensagem amigável se o fornecedor OAuth falhar ou o utilizador cancelar (UC01 A1) --}}
+        @if (session('error'))
+            <div class="mt-5 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-xs font-medium text-rose-300">
+                {{ session('error') }}
+            </div>
+        @endif
+
         {{-- Botões OAuth 2.0 reais (Laravel Socialite) --}}
         <div class="mt-7 space-y-3">
             <a href="{{ route('auth.redirect', 'google') }}"

@@ -42,7 +42,13 @@ class AuthController extends Controller
     {
         abort_unless(in_array($provider, self::ALLOWED_PROVIDERS, true), 404);
 
-        $socialUser = Socialite::driver($provider)->user();
+        try {
+            $socialUser = Socialite::driver($provider)->user();
+        } catch (\Throwable $e) {
+            return redirect()
+                ->route('login')
+                ->with('error', 'Não foi possível autenticar via ' . ucfirst($provider) . ' neste momento (serviço indisponível ou cancelado). Tenta novamente ou usa o outro fornecedor.');
+        }
 
         // 1. Procura pelo par (fornecedor + ID externo)
         $user = User::where('oauth_provider', $provider)
