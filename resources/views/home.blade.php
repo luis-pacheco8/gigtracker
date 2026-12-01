@@ -46,7 +46,7 @@
                                     <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">
                                         {{ $ticket->event->artist->name }}
                                     </p>
-                                    <h3 class="mt-1 text-lg font-bold text-white">{{ $ticket->event->title }}</h3>
+                                    <h3 class="mt-1 text-lg font-bold text-white">{{ $ticket->event->title ?? $ticket->event->artist->name }}</h3>
                                     <p class="mt-1 text-sm text-gray-400">
                                         {{ $ticket->event->location?->name ?? $ticket->event->custom_location_name }}
                                         @if ($ticket->event->location?->city)

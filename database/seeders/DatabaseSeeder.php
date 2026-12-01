@@ -158,7 +158,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $superBockArena = Location::create([
-            'name' => 'Super Bock Arena - Pavilhão Rosa Mota',
+            'name' => 'Super Bock Arena',
             'type' => 'venue',
             'city' => 'Porto',
             'country' => 'Portugal',
@@ -188,7 +188,7 @@ class DatabaseSeeder extends Seeder
         $evtArcticPast = Event::create([
             'artist_id' => $arctic->id,
             'location_id' => $meoArena->id,
-            'title' => 'The Car Tour — Lisboa',
+            'title' => 'The Car Tour',
             'event_date' => '2025-07-14 21:00:00',
             'setlist_tracks' => ['Sculptures of Anything Goes', 'Brianstorm', 'Do I Wanna Know?', '505', 'R U Mine?'],
         ]);
@@ -196,7 +196,7 @@ class DatabaseSeeder extends Seeder
         $evtRadioheadPast = Event::create([
             'artist_id' => $radiohead->id,
             'location_id' => $nosAlive->id,
-            'title' => 'NOS Alive 2025 — Palco NOS',
+            'title' => 'NOS Alive 2025',
             'event_date' => '2025-07-11 22:30:00',
             'setlist_tracks' => ['15 Step', 'Weird Fishes/Arpeggi', 'Reckoner', 'Paranoid Android', 'Karma Police'],
         ]);
@@ -223,7 +223,7 @@ class DatabaseSeeder extends Seeder
         $evtOrnatosFuture = Event::create([
             'artist_id' => $ornatos->id,
             'location_id' => $superBockArena->id,
-            'title' => 'Ornatos Violeta — Concerto Especial',
+            'title' => null,
             'event_date' => '2027-02-14 21:30:00',
             'ticket_url' => 'https://ticketline.sapo.pt',
         ]);
@@ -231,7 +231,7 @@ class DatabaseSeeder extends Seeder
         $evtArcticFuture = Event::create([
             'artist_id' => $arctic->id,
             'location_id' => $nosAlive->id,
-            'title' => 'NOS Alive 2027 — Cabeça de Cartaz',
+            'title' => 'NOS Alive 2027',
             'event_date' => '2027-07-09 22:00:00',
             'ticket_url' => 'https://nosalive.com',
         ]);

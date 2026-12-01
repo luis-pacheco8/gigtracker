@@ -22,12 +22,12 @@ class AuthController extends Controller
         return view('auth.login', compact('demoUsers'));
     }
 
-        // Passo 1 do OAuth: redireciona o utilizador para o Google ou Spotify
+    // Passo 1 do OAuth: redireciona o utilizador para o Google ou Spotify
     public function redirect(string $provider)
     {
         abort_unless(in_array($provider, self::ALLOWED_PROVIDERS, true), 404);
 
-               if ($provider === 'spotify') {
+        if ($provider === 'spotify') {
             /** @var \Laravel\Socialite\Two\AbstractProvider $driver */
             $driver = Socialite::driver('spotify');
 
@@ -77,8 +77,9 @@ class AuthController extends Controller
 
         Auth::login($user, remember: true);
         $request->session()->regenerate(); // Proteção contra Session Fixation
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended('/perfil');
+        return redirect()->route('profile.show');
     }
 
     // Login rápido APENAS em ambiente local (bloqueado em produção no Azure!)
@@ -88,11 +89,12 @@ class AuthController extends Controller
 
         Auth::login($user, remember: true);
         $request->session()->regenerate();
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended('/perfil');
+        return redirect()->route('profile.show');
     }
 
-        // Termina a sessão de forma segura
+    // Termina a sessão de forma segura
     public function logout(Request $request)
     {
         Auth::logout();
