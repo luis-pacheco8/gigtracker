@@ -22,10 +22,17 @@ class AuthController extends Controller
         return view('auth.login', compact('demoUsers'));
     }
 
-    // Passo 1 do OAuth: redireciona o utilizador para o Google ou Spotify
+        // Passo 1 do OAuth: redireciona o utilizador para o Google ou Spotify
     public function redirect(string $provider)
     {
         abort_unless(in_array($provider, self::ALLOWED_PROVIDERS, true), 404);
+
+               if ($provider === 'spotify') {
+            /** @var \Laravel\Socialite\Two\AbstractProvider $driver */
+            $driver = Socialite::driver('spotify');
+
+            return $driver->scopes(['user-read-email'])->redirect();
+        }
 
         return Socialite::driver($provider)->redirect();
     }
@@ -37,18 +44,30 @@ class AuthController extends Controller
 
         $socialUser = Socialite::driver($provider)->user();
 
-        // Procura pelo par único (oauth_provider + oauth_id); se não existir, cria!
-        $user = User::updateOrCreate(
-            [
+        // 1. Procura pelo par (fornecedor + ID externo)
+        $user = User::where('oauth_provider', $provider)
+            ->where('oauth_id', $socialUser->getId())
+            ->first();
+
+        // 2. Se não encontrou, verifica se já existe conta com o mesmo e-mail (ex: Google -> Spotify)
+        if (! $user && $socialUser->getEmail()) {
+            $user = User::where('email', $socialUser->getEmail())->first();
+        }
+
+        if ($user) {
+            $user->update([
+                'name' => $socialUser->getName() ?? $socialUser->getNickname() ?? $user->name,
+                'avatar_url' => $socialUser->getAvatar() ?? $user->avatar_url,
+            ]);
+        } else {
+            $user = User::create([
                 'oauth_provider' => $provider,
                 'oauth_id' => $socialUser->getId(),
-            ],
-            [
                 'name' => $socialUser->getName() ?? $socialUser->getNickname() ?? 'Utilizador',
                 'email' => $socialUser->getEmail(),
                 'avatar_url' => $socialUser->getAvatar(),
-            ]
-        );
+            ]);
+        }
 
         // Se ainda não tiver @username, gera um único automaticamente
         if (! $user->username) {
@@ -73,7 +92,7 @@ class AuthController extends Controller
         return redirect()->intended('/perfil');
     }
 
-    // Termina a sessão de forma segura
+        // Termina a sessão de forma segura
     public function logout(Request $request)
     {
         Auth::logout();
