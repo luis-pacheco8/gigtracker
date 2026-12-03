@@ -323,10 +323,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 8. AMIZADES (mútuas)
-        Friendship::create(['user_id' => $luis->id, 'friend_id' => $mariana->id, 'status' => 'accepted']);
-        Friendship::create(['user_id' => $mariana->id, 'friend_id' => $luis->id, 'status' => 'accepted']);
-        Friendship::create(['user_id' => $luis->id, 'friend_id' => $tiago->id, 'status' => 'accepted']);
-        Friendship::create(['user_id' => $tiago->id, 'friend_id' => $luis->id, 'status' => 'accepted']);
+        Friendship::create(['user_id' => $luis->id, 'friend_id' => $mariana->id]);
+        Friendship::create(['user_id' => $mariana->id, 'friend_id' => $luis->id]);
+        Friendship::create(['user_id' => $luis->id, 'friend_id' => $tiago->id]);
+        Friendship::create(['user_id' => $tiago->id, 'friend_id' => $luis->id]);
 
         // 9. CONVITES (1 já usado + 1 ativo pronto a usar)
         Invitation::create([

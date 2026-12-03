@@ -9,7 +9,6 @@ class Friendship extends Model
     protected $fillable = [
         'user_id',
         'friend_id',
-        'status',
     ];
 
     public function user()
