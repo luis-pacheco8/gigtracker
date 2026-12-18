@@ -19,10 +19,7 @@
                     Explorar Música, Concertos e Salas
                 </h1>
                 <p class="mt-1 text-sm text-gray-400">
-                    Escreve pelo menos 2 caracteres na barra de pesquisa acima para procurar artistas, álbuns, concertos, salas ou festivais
-                    @auth
-                        — e filtrar a tua lista de amigos mútuos.
-                    @endauth
+                    Procura artistas, álbuns, concertos, salas ou festivais.
                 </p>
             @endif
         </section>
@@ -144,9 +141,12 @@
                         <h2 class="text-xl font-bold text-white">🎟️ Concertos</h2>
                         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                             @foreach ($results['events'] as $event)
-                                <div class="rounded-2xl border border-white/10 bg-[#151024] p-5 flex items-start justify-between gap-4">
+                                <a href="{{ route('events.show', $event['id']) }}"
+                                   class="rounded-2xl border border-white/10 bg-[#151024] p-5 flex items-start justify-between gap-4 hover:border-violet-500/50 transition">
                                     <div class="min-w-0">
-                                        <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">{{ $event['artist_name'] }}</p>
+                                        @if ($event['title'] !== $event['artist_name'])
+                                            <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">{{ $event['artist_name'] }}</p>
+                                        @endif
                                         <p class="mt-1 font-bold text-white">{{ $event['title'] }}</p>
                                         <p class="mt-1 text-xs text-gray-400">
                                             📍 {{ $event['location_name'] }}@if ($event['city']) · {{ $event['city'] }}@endif
@@ -158,7 +158,7 @@
                                         </span>
                                         <p class="mt-1.5 text-xs text-fuchsia-300">{{ $event['event_date'] }}</p>
                                     </div>
-                                </div>
+                                </a>
                             @endforeach
                         </div>
                     </section>
@@ -170,7 +170,8 @@
                         <h2 class="text-xl font-bold text-white">📍 Salas e Festivais</h2>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($results['locations'] as $loc)
-                                <div class="rounded-2xl border border-white/10 bg-[#151024] p-4 flex items-center justify-between gap-3">
+                                <a href="{{ route('locations.show', $loc['id']) }}"
+                                   class="rounded-2xl border border-white/10 bg-[#151024] p-4 flex items-center justify-between gap-3 hover:border-violet-500/50 transition">
                                     <div class="min-w-0">
                                         <span class="text-[10px] font-bold uppercase tracking-wider {{ $loc['type'] === 'festival' ? 'text-fuchsia-300' : 'text-violet-300' }}">
                                             {{ $loc['type'] === 'festival' ? 'Festival' : 'Sala' }}
@@ -181,7 +182,7 @@
                                     <span class="shrink-0 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-semibold text-gray-300">
                                         {{ $loc['events_count'] }} {{ $loc['events_count'] === 1 ? 'evento' : 'eventos' }}
                                     </span>
-                                </div>
+                                </a>
                             @endforeach
                         </div>
                     </section>

@@ -7,11 +7,11 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <span class="inline-block rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-3 py-1 text-xs font-semibold text-fuchsia-300">
-                    Área Restrita · Middleware auth + admin
+                    Área Restrita
                 </span>
                 <h1 class="mt-3 text-2xl md:text-3xl font-extrabold text-white">Painel de Administração</h1>
                 <p class="mt-1 text-sm text-gray-400">
-                    Visão global da base de dados MySQL e controlo de papéis do GigTracker.
+                    Visão geral da plataforma e gestão de utilizadores.
                 </p>
             </div>
         </div>
@@ -44,7 +44,7 @@
                     <tr>
                         <th class="py-3 pr-4">Nome</th>
                         <th class="py-3 pr-4">Username</th>
-                        <th class="py-3 pr-4">Fornecedor OAuth</th>
+                        <th class="py-3 pr-4">Conta</th>
                         <th class="py-3 pr-4">Papel</th>
                         <th class="py-3 text-right">Bilhetes</th>
                     </tr>

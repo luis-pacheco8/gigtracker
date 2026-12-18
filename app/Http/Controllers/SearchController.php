@@ -162,7 +162,7 @@ class SearchController extends Controller
                 'id' => $ev->id,
                 'title' => $ev->title ?? $ev->artist->name,
                 'artist_name' => $ev->artist->name ?? '',
-                'location_name' => $ev->location?->name ?? $ev->custom_location_name ?? 'Local a anunciar',
+                'location_name' => $ev->displayLocationName() ?: 'Local a anunciar',
                 'city' => $ev->location?->city,
                 'event_date' => $ev->event_date->format('d/m/Y'),
                 'is_upcoming' => $ev->event_date->isFuture(),

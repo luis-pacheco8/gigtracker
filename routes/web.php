@@ -3,8 +3,10 @@
 use App\Http\Controllers\AlbumRatingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\TicketController;
 use App\Models\AlbumRating;
 use App\Models\Event;
 use App\Models\User;
@@ -21,26 +23,14 @@ Route::get('/', function (Request $request) {
         return view('home');
     }
 
-    $stats = [
-        'tickets' => $user->tickets()->count(),
-        'artists' => $user->tickets()
-            ->join('events', 'events.id', '=', 'user_tickets.event_id')
-            ->distinct('events.artist_id')
-            ->count('events.artist_id'),
-        'cities' => $user->tickets()
-            ->join('events', 'events.id', '=', 'user_tickets.event_id')
-            ->join('locations', 'locations.id', '=', 'events.location_id')
-            ->distinct('locations.city')
-            ->count('locations.city'),
-    ];
-
     $upcomingTickets = $user->tickets()
         ->with(['event.artist', 'event.location'])
         ->whereHas('event', fn ($q) => $q->where('event_date', '>', now()))
         ->get()
-        ->sortBy('event.event_date');
+        ->sortBy('event.event_date')
+        ->values();
 
-    return view('home', compact('stats', 'upcomingTickets'));
+    return view('home', compact('upcomingTickets'));
 })->name('home');
 
 // Pesquisa Global Unificada (acessível a Visitantes e Utilizadores Registados — UC03)
@@ -52,6 +42,12 @@ Route::get('/artistas/deezer/{deezerId}', [CatalogController::class, 'openDeezer
 Route::get('/artistas/{artist}', [CatalogController::class, 'showArtist'])->name('artists.show');
 Route::get('/albuns/deezer/{deezerId}', [CatalogController::class, 'openDeezerAlbum'])->name('albums.deezer');
 Route::get('/albuns/{album}', [CatalogController::class, 'showAlbum'])->name('albums.show');
+
+// Página pública de Concerto & Setlist (UC06)
+Route::get('/concertos/{event}', [TicketController::class, 'showEvent'])->name('events.show');
+
+// Página pública de Sala ou Festival (RF06)
+Route::get('/locais/{location}', [MapController::class, 'showLocation'])->name('locations.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -74,6 +70,19 @@ Route::middleware('auth')->group(function () {
     // Classificação de Álbuns 1–5★ sem texto (UC04)
     Route::post('/albuns/{album}/avaliar', [AlbumRatingController::class, 'store'])->name('albums.rate');
     Route::delete('/albuns/{album}/avaliar', [AlbumRatingController::class, 'destroy'])->name('albums.rate.destroy');
+
+    // Carteira de Bilhetes & Passaporte (UC05)
+    Route::get('/passaporte', [TicketController::class, 'index'])->name('tickets.index');
+    Route::post('/bilhetes', [TicketController::class, 'store'])->name('tickets.store');
+    Route::patch('/bilhetes/{ticket}/visibilidade', [TicketController::class, 'toggleVisibility'])->name('tickets.visibility');
+    Route::patch('/bilhetes/{ticket}/avaliar', [TicketController::class, 'rate'])->name('tickets.rate');
+    Route::get('/bilhetes/{ticket}/ficheiro', [TicketController::class, 'showFile'])->name('tickets.file');
+    Route::delete('/bilhetes/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy');
+    Route::post('/concertos/{event}/adicionar', [TicketController::class, 'attachEvent'])->name('events.attach');
+    Route::post('/concertos/{event}/setlist', [TicketController::class, 'saveSetlist'])->name('events.setlist.store');
+
+    // Mapa Interativo & Estatísticas Ao Vivo (RF06)
+    Route::get('/mapa', [MapController::class, 'index'])->name('map.index');
 });
 
 // 3. ROTAS DE ADMINISTRAÇÃO (Apenas role = 'admin')

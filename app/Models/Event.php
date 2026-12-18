@@ -39,4 +39,19 @@ class Event extends Model
     {
         return $this->hasMany(UserTicket::class);
     }
+
+    public function isCustomFestival(): bool
+    {
+        return $this->location_id === null
+            && str_starts_with((string) $this->custom_location_name, '[Festival] ');
+    }
+
+    public function displayLocationName(): string
+    {
+        if ($this->location) {
+            return $this->location->name;
+        }
+
+        return trim((string) preg_replace('/^\[Festival\]\s*/i', '', (string) $this->custom_location_name));
+    }
 }

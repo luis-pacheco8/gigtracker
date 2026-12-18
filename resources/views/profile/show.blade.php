@@ -56,12 +56,7 @@
 
         {{-- 2. Cartão da Música em Destaque (30s via API Deezer + Pesquisa Instantânea) --}}
         <section class="rounded-2xl border border-white/10 bg-[#151024] p-6 md:p-8 shadow-xl space-y-5">
-            <div>
-                <h2 class="text-lg font-bold text-white">Música em Destaque (Preview 30s)</h2>
-                <p class="mt-1 text-xs text-gray-400">
-                    Destaca uma faixa no teu perfil musical com pré-escuta de 30 segundos via Deezer.
-                </p>
-            </div>
+            <h2 class="text-lg font-bold text-white">Música em Destaque</h2>
 
             @if ($user->featured_track_title)
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-violet-500/30 bg-[#0B0813]/80 p-4">
@@ -85,7 +80,7 @@
                             </audio>
                         @else
                             <p class="mt-2 text-[11px] text-amber-300">
-                                Clica em "Mudar música" para ativar o áudio de 30 segundos.
+                                Clica em "Mudar música" para escolher outra faixa.
                             </p>
                         @endif
                     </div>
@@ -132,9 +127,6 @@
         {{-- 3. Formulário de Edição de Dados do Perfil --}}
         <section class="rounded-2xl border border-white/10 bg-[#151024] p-6 md:p-8 shadow-xl">
             <h2 class="text-lg font-bold text-white">Editar Dados do Perfil</h2>
-            <p class="mt-1 text-xs text-gray-400">
-                Personaliza o teu @username, biografia e plataforma de streaming preferida.
-            </p>
 
             <form method="POST" action="{{ route('profile.update') }}" class="mt-6 space-y-5">
                 @csrf
@@ -220,7 +212,7 @@
                     return;
                 }
 
-                resultsBox.innerHTML = '<p class="text-xs text-gray-400">A pesquisar na Deezer...</p>';
+                resultsBox.innerHTML = '<p class="text-xs text-gray-400">A pesquisar...</p>';
 
                 debounceTimer = setTimeout(async () => {
                     const reqId = ++lastRequestId;
@@ -289,7 +281,7 @@
                             resultsBox.appendChild(row);
                         });
                     } catch {
-                        resultsBox.innerHTML = '<p class="text-xs text-rose-400">Erro ao contactar a API da Deezer.</p>';
+                        resultsBox.innerHTML = '<p class="text-xs text-rose-400">Não foi possível pesquisar neste momento.</p>';
                     }
                 }, 350);
             });

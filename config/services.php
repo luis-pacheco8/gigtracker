@@ -47,4 +47,8 @@ return [
         'redirect' => env('SPOTIFY_REDIRECT_URI'),
     ],
 
+    'setlistfm' => [
+        'key' => env('SETLISTFM_API_KEY'),
+    ],
+
 ];

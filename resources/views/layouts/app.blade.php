@@ -51,7 +51,10 @@
             <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Início</a>
                 <a href="{{ route('search.index') }}" class="hover:text-white transition">Explorar</a>
-                <a href="#" class="hover:text-white transition">Passaporte</a>
+                @auth
+                    <a href="{{ route('tickets.index') }}" class="hover:text-white transition">Passaporte</a>
+                    <a href="{{ route('map.index') }}" class="hover:text-white transition">Mapa</a>
+                @endauth
                 <a href="#" class="hover:text-white transition">Wrapped</a>
                 <a href="#" class="hover:text-white transition">Amigos</a>
             </nav>
@@ -173,7 +176,7 @@
                         }).join('');
 
                         const eventsHtml = (data.events || []).map(ev => `
-                            <a href="${searchBase}#concertos" class="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-white/5 transition">
+                            <a href="/concertos/${ev.id}" class="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-white/5 transition">
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-white">${escapeHtml(ev.title)}</p>
                                     <p class="truncate text-[11px] text-gray-400">${escapeHtml(ev.artist_name)} · ${escapeHtml(ev.location_name)}</p>
@@ -183,7 +186,7 @@
                         `).join('');
 
                         const locationsHtml = (data.locations || []).map(loc => `
-                            <a href="${searchBase}#locais" class="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-white/5 transition">
+                            <a href="/locais/${loc.id}" class="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-white/5 transition">
                                 <p class="truncate text-sm font-semibold text-white">${escapeHtml(loc.name)}</p>
                                 <span class="shrink-0 text-[11px] text-gray-400">${escapeHtml(loc.city)}</span>
                             </a>

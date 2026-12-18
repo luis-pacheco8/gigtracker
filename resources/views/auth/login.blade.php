@@ -11,7 +11,7 @@
                  class="h-12 w-auto rounded-lg">
             <h1 class="mt-5 text-2xl font-bold text-white">Bem-vindo de volta</h1>
             <p class="mt-1 text-sm text-gray-400">
-                Entra sem passwords através da tua conta Google ou Spotify.
+                Entra com a tua conta Google ou Spotify.
             </p>
         </div>
 

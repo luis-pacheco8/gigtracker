@@ -82,11 +82,12 @@
                 <h2 class="text-xl font-bold text-white">Concertos</h2>
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     @foreach ($artist->events as $event)
-                        <div class="rounded-2xl border border-white/10 bg-[#151024] p-5 flex items-start justify-between gap-4">
+                        <a href="{{ route('events.show', $event) }}"
+                           class="rounded-2xl border border-white/10 bg-[#151024] p-5 flex items-start justify-between gap-4 hover:border-violet-500/50 transition">
                             <div>
                                 <p class="font-bold text-white">{{ $event->title ?? $artist->name }}</p>
                                 <p class="mt-1 text-xs text-gray-400">
-                                    📍 {{ $event->location?->name ?? $event->custom_location_name ?? 'Local a anunciar' }}
+                                    📍 {{ $event->displayLocationName() ?: 'Local a anunciar' }}
                                     @if ($event->location?->city) · {{ $event->location->city }} @endif
                                 </p>
                             </div>
@@ -96,7 +97,7 @@
                                 </span>
                                 <p class="mt-1 text-xs text-fuchsia-300">{{ $event->event_date->format('d/m/Y') }}</p>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </section>
