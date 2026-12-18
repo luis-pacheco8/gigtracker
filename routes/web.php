@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AlbumRatingController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SearchController;
 use App\Models\AlbumRating;
 use App\Models\Event;
 use App\Models\User;
@@ -40,6 +43,16 @@ Route::get('/', function (Request $request) {
     return view('home', compact('stats', 'upcomingTickets'));
 })->name('home');
 
+// Pesquisa Global Unificada (acessível a Visitantes e Utilizadores Registados — UC03)
+Route::get('/pesquisa', [SearchController::class, 'index'])->name('search.index');
+Route::get('/api/pesquisa', [SearchController::class, 'suggest'])->name('search.suggest');
+
+// Páginas públicas de Artistas e Álbuns (UC03 / UC04)
+Route::get('/artistas/deezer/{deezerId}', [CatalogController::class, 'openDeezerArtist'])->name('artists.deezer');
+Route::get('/artistas/{artist}', [CatalogController::class, 'showArtist'])->name('artists.show');
+Route::get('/albuns/deezer/{deezerId}', [CatalogController::class, 'openDeezerAlbum'])->name('albums.deezer');
+Route::get('/albuns/{album}', [CatalogController::class, 'showAlbum'])->name('albums.show');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::get('/auth/{provider}/redirect', [AuthController::class, 'redirect'])->name('auth.redirect');
@@ -57,6 +70,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/perfil', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/perfil/musica', [ProfileController::class, 'updateFeaturedTrack'])->name('profile.track.update');
     Route::get('/api/deezer/search', [ProfileController::class, 'searchTracks'])->name('profile.track.search');
+
+    // Classificação de Álbuns 1–5★ sem texto (UC04)
+    Route::post('/albuns/{album}/avaliar', [AlbumRatingController::class, 'store'])->name('albums.rate');
+    Route::delete('/albuns/{album}/avaliar', [AlbumRatingController::class, 'destroy'])->name('albums.rate.destroy');
 });
 
 // 3. ROTAS DE ADMINISTRAÇÃO (Apenas role = 'admin')
